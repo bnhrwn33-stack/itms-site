@@ -270,7 +270,7 @@ footer{padding:2.5rem 0}
   .anim .sv-body img{display:none}
 }
 /* cloud backup: blue is safe, red is only ever damage, gold is only "back in time" and the button */
-.store{--gold:#ffc94d;background:var(--sky-2);padding:clamp(3.6rem,6vw,6rem) 0}
+.store{--gold:#ffc94d;overflow-x:clip;background:var(--sky-2);padding:clamp(3.6rem,6vw,6rem) 0}
 .store .sub{margin-top:.7rem;font-size:clamp(1.4rem,2.6vw,2.1rem);font-weight:600;color:var(--blue)}
 .store .big{margin-top:1rem;max-width:46ch}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:1rem}
