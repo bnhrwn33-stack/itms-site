@@ -313,7 +313,8 @@ footer{padding:2.5rem 0}
 @keyframes hop{35%{translate:0 -10px}65%{translate:0 2px}}
 
 /* contact: dark picture background and a raised form card */
-.contact{background:linear-gradient(160deg,rgb(14 42 87/.95),rgb(8 57 100/.86)),url(/img/hardware.webp) center/cover;color:var(--paper)}
+.contact{background:linear-gradient(160deg,rgb(14 42 87/.95),rgb(8 57 100/.86));color:var(--paper)}
+.contact.bg{background:linear-gradient(160deg,rgb(14 42 87/.95),rgb(8 57 100/.86)),url(/img/hardware.webp) center/cover}
 .contact-txt a:hover,.contact li a:hover{color:#7fd0ff}
 .contact-txt :focus-visible{outline-color:#7fd0ff}
 .dock span{background:#3f97ea}
@@ -362,3 +363,9 @@ footer{padding-bottom:0}
 [data-c].holding{opacity:.55;transition:opacity 1s linear}
 [data-c].hint::after{content:"לחצו והחזיקו שנייה";position:absolute;top:calc(100% + 4px);inset-inline-start:0;z-index:5;padding:.5rem .7rem;border-radius:8px;background:var(--navy);color:#fff;font-size:.95rem;font-weight:600;line-height:1.2;white-space:nowrap;box-shadow:0 6px 18px rgb(3 14 34/.35)}
 .bad-f textarea{box-shadow:inset 0 0 0 1px var(--red)}
+
+/* hero entrance in CSS only: the text is on screen from the first paint, before any script */
+.anim h1 .w>span{animation:rise .7s var(--ease) both;animation-delay:calc(var(--i)*.06s)}
+.anim .h-fade{animation:lift .7s var(--ease) .15s both}
+@keyframes rise{from{transform:translateY(45%)}}
+@keyframes lift{from{translate:0 18px}}
