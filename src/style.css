@@ -301,6 +301,8 @@ footer{padding:2.5rem 0}
 .act{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.4rem}
 .act p{flex:1 1 16rem}
 .act{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem 2rem;margin-top:1.6rem;font-size:1.15rem}
+.act p{flex:1 1 18rem;max-width:62ch}
+.act b{display:block}
 .store .btn{background:var(--gold);border-color:var(--gold);color:var(--navy)}
 .store .btn:hover{background:var(--navy);border-color:var(--navy);color:var(--paper)}
 
