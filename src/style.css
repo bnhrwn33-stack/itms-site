@@ -48,6 +48,7 @@ p{text-wrap:pretty}
 h1{font-size:clamp(2.6rem,5vw,4.6rem);line-height:1.06}
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
 .w>span{display:inline-block}
+@media (min-width:821px){h1 .w:last-child{translate:-.65em 0}}
 .lead{font-size:clamp(1.15rem,1.5vw,1.4rem);line-height:1.5;margin:1.4rem 0 2rem;font-weight:500}
 .cta{display:flex;flex-wrap:wrap;gap:.8rem}
 .iso{position:absolute;aspect-ratio:3/2;width:68vw;left:-6vw;top:53%;translate:0 -50%}
