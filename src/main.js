@@ -3,6 +3,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { journey } from './journey.js';
 import { stack } from './stack.js';
+import { backup as backupDemo } from './backup.js';
+import { contacts, guard, hasLink, mailLink, waLink } from './guard.js';
 import phone from '@phosphor-icons/core/bold/phone-bold.svg?raw';
 import cloud from '@phosphor-icons/core/bold/cloud-bold.svg?raw';
 import shield from '@phosphor-icons/core/bold/shield-check-bold.svg?raw';
@@ -17,13 +19,20 @@ import share from '@phosphor-icons/core/bold/share-network-bold.svg?raw';
 import backup from '@phosphor-icons/core/bold/cloud-arrow-up-bold.svg?raw';
 import cpu from '@phosphor-icons/core/bold/cpu-bold.svg?raw';
 import check from '@phosphor-icons/core/bold/check-bold.svg?raw';
+import lock from '@phosphor-icons/core/bold/lock-simple-bold.svg?raw';
+import trash from '@phosphor-icons/core/bold/trash-bold.svg?raw';
+import sync from '@phosphor-icons/core/bold/arrows-left-right-bold.svg?raw';
+import arrow from '@phosphor-icons/core/bold/arrow-left-bold.svg?raw';
+import warn from '@phosphor-icons/core/bold/warning-bold.svg?raw';
 
 gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ ignoreMobileResize: true });
-const icons = { phone, cloud, shield, chat, headset, coins, desktop, linkedin, whatsapp, mail, share, backup, cpu, check };
+const icons = { phone, cloud, shield, chat, headset, coins, desktop, linkedin, whatsapp, mail, share, backup, cpu, check, lock, trash, sync, arrow, warn };
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 $$('[data-i]').forEach(e => { e.innerHTML = icons[e.dataset.i]; e.setAttribute('aria-hidden', 'true'); });
+
+contacts($$);
 
 /* studio credit: the phone button shows the number, the number opens WhatsApp */
 const studioBtn = document.querySelector('#studioBtn'), studioTel = document.querySelector('#studioTel');
@@ -67,26 +76,38 @@ new IntersectionObserver((es, o) => {
   if (es[0].isIntersecting) { items.forEach(i => { new Image().src = i.dataset.img; }); o.disconnect(); }
 }, { rootMargin: '900px' }).observe(quad.parentElement);
 
+/* cloud backup: sync against backup, shown side by side */
+backupDemo($, $$, anim);
+
 /* ---------- form: opens a ready message, no server needed ---------- */
-const form = $('#form');
+const form = $('#form'), person = guard(form, () => { $('#humanErr').textContent = ''; });
 const valid = el => {
-  const bad = !el.validity.valid;
-  el.parentElement.classList.toggle('bad-f', bad);
+  const box = el.closest('.f'), link = el.matches('#name,#company,#msg') && hasLink(el.value);
+  const bad = link || !el.validity.valid;
+  box.classList.toggle('bad-f', bad);
   el.setAttribute('aria-invalid', bad);
-  const s = $('small', el.parentElement);
-  s.textContent = !bad ? '' : el.validity.valueMissing ? 'צריך למלא את השדה הזה' : el.type === 'email' ? 'כתובת המייל לא נראית תקינה' : 'מספר הטלפון לא נראה תקין';
+  const s = $('small', box);
+  s.textContent = !bad ? '' : link ? 'אי אפשר לשלוח קישורים בטופס' : el.type === 'checkbox' ? 'צריך לסמן כדי לשלוח' : el.validity.valueMissing ? 'צריך למלא את השדה הזה' : el.type === 'email' ? 'כתובת המייל לא נראית תקינה' : 'מספר הטלפון לא נראה תקין';
   return !bad;
 };
-const req = $$('[required]', form);
-req.forEach(el => el.addEventListener('input', () => el.parentElement.classList.contains('bad-f') && valid(el)));
+const fields = $$('.f input, .f textarea', form);
+fields.forEach(el => el.addEventListener('input', () => el.closest('.f').classList.contains('bad-f') && valid(el)));
 form.addEventListener('submit', e => {
   e.preventDefault();
-  const wrong = req.filter(el => !valid(el));
+  const wrong = fields.filter(el => !valid(el));
   if (wrong.length) return wrong[0].focus();
+  if (!person.held()) {
+    $('#humanErr').textContent = 'צריך ללחוץ ולהחזיק שנייה כדי לשלוח';
+    return $('#human').focus();
+  }
+  if (!person.clean()) {
+    $('#note').textContent = 'השליחה נחסמה. נסו שוב בעוד כמה שניות, או התקשרו אלינו.';
+    return;
+  }
   const d = new FormData(form);
   const text = ['פונה דרך האתר', `שם: ${d.get('name')}`, d.get('company') && `חברה: ${d.get('company')}`, `מייל: ${d.get('email')}`, `טלפון: ${d.get('phone')}`, d.get('msg') && `\n${d.get('msg')}`].filter(Boolean).join('\n');
-  if (e.submitter?.value === 'mail') location.href = `mailto:ori@itms.co.il?subject=${encodeURIComponent('פנייה דרך האתר')}&body=${encodeURIComponent(text)}`;
-  else window.open(`https://wa.me/972509766000?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+  if (e.submitter?.value === 'mail') location.href = mailLink('פנייה דרך האתר', text);
+  else window.open(waLink(text), '_blank', 'noopener');
   $('#note').textContent = 'ההודעה מוכנה. נשאר רק ללחוץ על שליחה בחלון שנפתח.';
 });
 

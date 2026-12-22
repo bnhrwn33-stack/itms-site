@@ -72,6 +72,7 @@ export function stack($, $$) {
     }
   }
 
+  measure();
   const st = ScrollTrigger.create({
     trigger: root, start: 'top top', end: 'bottom bottom',
     onRefresh: s => { measure(); render(s.progress); },

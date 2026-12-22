@@ -107,7 +107,7 @@ export function journey($, $$) {
   });
 
   // 4. "this is why I am here": a blue wave repairs everything, the tile turns over
-  const fix = 65;
+  const fix = 62;
   tl.fromTo(calls[3], { autoAlpha: 0, scale: .8 }, { autoAlpha: 1, scale: 1, duration: 2.5, ease: 'back.out(1.6)' }, fix);
   tl.to(tv, { rotationY: 540, rotationX: 0, rotationZ: 360, scale: 1, duration: 9, ease: 'power3.inOut' }, fix - .5);
   tl.to(edges, { backgroundColor: '#06386a', duration: 2 }, fix + 1);
@@ -119,12 +119,12 @@ export function journey($, $$) {
   tl.to(f, { a: .3, duration: 6 }, fix + 10);
   tl.set(abt, { visibility: 'visible' }, fix + 13);
   tl.fromTo($$(':scope>:not(#about)', abt), { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 4, stagger: .8, ease: 'power2.out' }, fix + 13);
-  tl.to({}, { duration: 1 }, 99);
+  tl.to({}, { duration: 1 }, 83);
 
   /* menu link lands on the finished portrait */
   const mark = $('#about');
   root.append(mark);
-  const place = () => { mark.style.cssText = `position:absolute;top:${(root.offsetHeight - H()) * .9}px`; };
+  const place = () => { mark.style.cssText = `position:absolute;top:${(root.offsetHeight - H()) * .99}px`; };
   place();
   addEventListener('resize', place);
 
