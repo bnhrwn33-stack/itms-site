@@ -1,0 +1,3 @@
+{
+  "redirects": [{ "source": "/landing-page", "destination": "/#magen", "permanent": false }]
+}

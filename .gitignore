@@ -1,0 +1,10 @@
+node_modules
+dist
+.vercel
+
+.vercel
+.env*
+vercel-log.tmp
+.claude
+.playwright-mcp
+wordpress
