@@ -162,13 +162,7 @@
 <section class="store" id="cloud">
   <div class="wrap">
     <h2 class="rise">סנכרון זה לא גיבוי</h2>
-    <p class="big rise">OneDrive ו-Google Drive מעתיקים לענן כל שינוי, גם מחיקה בטעות וגם וירוס. גיבוי בענן שומר עותק נפרד, ואפשר לחזור אליו.</p>
-
-    <div class="hit rise" id="hit" role="group" aria-label="בחירת תרחיש להדגמה">
-      <span>מה קורה כש:</span>
-      <button type="button" data-hit="lock" aria-pressed="true"><i data-i="lock"></i>נכנס וירוס כופר</button>
-      <button type="button" data-hit="gone" aria-pressed="false"><i data-i="trash"></i>קובץ נמחק בטעות</button>
-    </div>
+    <p class="big rise">סנכרון מעתיק לענן כל שינוי, גם נזק. גיבוי בענן שומר עותק נפרד שאפשר לשחזר ממנו.</p>
     <div class="duo" id="duo">
       <article class="pane rise">
         <h3>סנכרון משכפל נזק</h3>
@@ -177,8 +171,7 @@
           <div class="link-line"><i data-i="sync"></i><b></b></div>
           <div class="dev"><div class="tiles"></div><span>הענן המסונכרן</span></div>
         </div>
-        <p class="state bad"><i data-i="warn"></i><span>הקבצים ננעלו גם בענן</span></p>
-        <p>הענן הוא מראה של המחשב. מה שקורה לקובץ אצלכם, קורה גם לעותק.</p>
+        <p class="state bad"><i data-i="warn"></i><span>הנזק עבר גם לענן</span></p>
       </article>
       <article class="pane safe rise">
         <h3>גיבוי מאפשר שחזור</h3>
@@ -187,35 +180,12 @@
           <div class="link-line"><i data-i="arrow"></i><b></b></div>
           <div class="dev vault"><div class="tiles"></div><svg class="clock" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21"/><path class="hand" d="M24 24V11"/><path d="M24 24h8"/></svg><span>הגיבוי הנפרד</span></div>
         </div>
-        <p class="state good"><i data-i="check"></i><span>הכול חזר לגרסה של אתמול</span></p>
-        <p>העותק מנותק מהמחשב ואי אפשר לשנות אותו. בוחרים תאריך, וחוזרים אליו.</p>
+        <p class="state good"><i data-i="check"></i><span>הקבצים חזרו מהגיבוי</span></p>
       </article>
     </div>
-
-    <div class="keep rise">
-      <div>
-        <h3>כמה זמן יש לכם לגלות שמשהו נעלם?</h3>
-        <p>קובץ חשוב מחפשים לפעמים רק בסוף השנה, מול רואה החשבון. עד אז סל המיחזור כבר התרוקן.</p>
-        <p>זה קורה גם לגדולים: בספטמבר 2025 שריפה בדרום קוריאה מחקה <bdi>858</bdi> טרה-בייט של קבצים ממשלתיים שנשמרו בענן, בלי גיבוי.</p>
-      </div>
-      <ul class="days" id="days">
-        <li><span>מייל שנמחק לצמיתות, Microsoft 365</span><b>14 יום</b><i style="--w:3.8%"></i></li>
-        <li><span>סל המיחזור, Google Drive</span><b>30 יום</b><i style="--w:8.2%"></i></li>
-        <li><span>קובץ שנמחק, OneDrive לעסקים</span><b>93 יום</b><i style="--w:25.5%"></i></li>
-        <li class="ours"><span>גיבוי ITMS ל-Microsoft 365</span><b>שנה שלמה</b><i style="--w:100%"></i></li>
-      </ul>
-      <p class="src">ברירות המחדל, לפי <a href="https://learn.microsoft.com/exchange/security-and-compliance/recoverable-items-folder/recoverable-items-folder" target="_blank" rel="noopener">Microsoft (מייל)</a>, <a href="https://learn.microsoft.com/sharepoint/retention-and-deletion" target="_blank" rel="noopener">Microsoft (קבצים)</a> ו-<a href="https://support.google.com/a/answer/6052340" target="_blank" rel="noopener">Google</a>. על השריפה: <a href="https://www.techradar.com/pro/security/the-south-korean-government-has-learnt-they-need-a-backup-the-hard-way" target="_blank" rel="noopener">TechRadar</a>.</p>
-    </div>
-
-    <div class="why rise">
-      <h3>הקמת הגיבוי, כולל בדיקה שהוא עובד</h3>
-      <ul>
-        <li><i data-i="check"></i><span>מגבים הכול: מיילים, קבצים, שיחות Teams ושרתים.</span></li>
-        <li><i data-i="check"></i><span>עושים בדיקות שחזור, כדי לדעת שהקבצים באמת חוזרים.</span></li>
-        <li><i data-i="check"></i><span>הגיבוי מוצפן, כדי שהמידע לא ידלוף.</span></li>
-        <li><i data-i="check"></i><span>עובד עזב? המידע שלו נשמר, בלי להמשיך לשלם על הרישיון.</span></li>
-      </ul>
-      <div class="act"><a class="btn btn-lg" href="#contact">לבדיקת הגיבוי בעסק</a><p>בשיחה קצרה נעבור על מה שמגובה אצלכם היום, ועל מה שלא.</p></div>
+    <div class="act rise">
+      <p><b>מה מגבים:</b> מיילים, <bdi>OneDrive</bdi>, <bdi>SharePoint</bdi>, <bdi>Teams</bdi> ושרתים.</p>
+      <a class="btn btn-lg" href="#contact">לבדיקת הגיבוי בעסק</a>
     </div>
   </div>
 </section>
