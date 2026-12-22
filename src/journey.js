@@ -110,7 +110,7 @@ export function journey($, $$) {
   const fix = 62;
   tl.fromTo(calls[3], { autoAlpha: 0, scale: .8 }, { autoAlpha: 1, scale: 1, duration: 2.5, ease: 'back.out(1.6)' }, fix);
   tl.to(tv, { rotationY: 540, rotationX: 0, rotationZ: 360, scale: 1, duration: 9, ease: 'power3.inOut' }, fix - .5);
-  tl.to(edges, { backgroundColor: '#06386a', duration: 2 }, fix + 1);
+  tl.to(edges, { backgroundColor: 'rgba(6,56,106,0)', duration: 4 }, fix + 1);
   tl.fromTo(f, { heal: 0 }, { heal: 1.3, duration: 10, ease: 'power2.in', immediateRender: false }, fix + 1);
   tl.to(f, { amp: .25, duration: 8 }, fix + 5);
   tl.to(calls[3], { autoAlpha: 0, y: -60, duration: 2.5, ease: 'power2.in' }, fix + 11);

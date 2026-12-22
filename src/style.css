@@ -114,7 +114,7 @@ h1{font-size:clamp(2.6rem,5vw,4.6rem);line-height:1.06}
 .anim .tv{--s:min(37vw,62vh);position:absolute;left:50%;top:50%;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);z-index:4;transform-style:preserve-3d;visibility:hidden;will-change:transform}
 .anim .tv-edge{display:block;position:absolute;inset:0;border-radius:15%;background:#9b0710}
 .anim .tv-front{background:var(--red)}
-.anim .tv-photo{position:absolute;inset:0;height:100%;backface-visibility:hidden}
+.anim .tv-photo{position:absolute;inset:0;height:100%;backface-visibility:hidden;filter:drop-shadow(0 0 8px #b3e0ff) drop-shadow(0 0 18px #b3e0ff)}
 
 /* ---------- the stack: layers of the IT setup, opening into the ITMS mark ---------- */
 .stack{background:var(--paper);position:relative}
