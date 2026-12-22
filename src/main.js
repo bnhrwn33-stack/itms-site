@@ -19,14 +19,14 @@ import share from '@phosphor-icons/core/bold/share-network-bold.svg?raw';
 import backup from '@phosphor-icons/core/bold/cloud-arrow-up-bold.svg?raw';
 import cpu from '@phosphor-icons/core/bold/cpu-bold.svg?raw';
 import check from '@phosphor-icons/core/bold/check-bold.svg?raw';
-import lock from '@phosphor-icons/core/bold/lock-simple-bold.svg?raw';
+import rewind from '@phosphor-icons/core/bold/clock-counter-clockwise-bold.svg?raw';
 import sync from '@phosphor-icons/core/bold/arrows-left-right-bold.svg?raw';
 import arrow from '@phosphor-icons/core/bold/arrow-left-bold.svg?raw';
 import warn from '@phosphor-icons/core/bold/warning-bold.svg?raw';
 
 gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ ignoreMobileResize: true });
-const icons = { phone, cloud, shield, chat, headset, coins, desktop, linkedin, whatsapp, mail, share, backup, cpu, check, lock, sync, arrow, warn };
+const icons = { phone, cloud, shield, chat, headset, coins, desktop, linkedin, whatsapp, mail, share, backup, cpu, check, rewind, sync, arrow, warn };
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 $$('[data-i]').forEach(e => { e.innerHTML = icons[e.dataset.i]; e.setAttribute('aria-hidden', 'true'); });

@@ -1,19 +1,16 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import file from '@phosphor-icons/core/bold/file-text-bold.svg?raw';
-import lock from '@phosphor-icons/core/bold/lock-simple-bold.svg?raw';
+import broken from '@phosphor-icons/core/bold/file-x-bold.svg?raw';
 
-/* The same damage hits two offices. Sync copies it to the cloud;
-   the backup stays clean, the clock turns back and the files return.
+/* The same damage hits two computers. Sync copies it to the cloud. The backup
+   keeps separate copies: the damage bounces off, time turns back, the file returns.
    The scroll drives the whole story, forwards and backwards. */
 
 export function backup($, $$, anim) {
   const duo = $('#duo');
-  const [pcA, cloud, pcB] = $$('.tiles', duo).map(s => {
-    s.innerHTML = `<div class="t">${file}${lock}</div>`.repeat(4);
-    return [...s.children];
-  });
-  const mark = (tiles, on) => tiles.forEach(t => t.classList.toggle('lock', on));
+  const [pcA, cloud, pcB] = $$('.t', duo).map(t => { t.innerHTML = file + broken; return t; });
+  const mark = (t, on) => t.classList.toggle('hurt', on);
 
   if (!anim) return mark(pcA, true), mark(cloud, true);
 
@@ -28,36 +25,48 @@ export function backup($, $$, anim) {
   });
   gsap.from('#cloud .act', { y: 60, autoAlpha: 0, ease: 'power2.out', scrollTrigger: { trigger: '#cloud .act', start: 'top 100%', end: 'top 80%', scrub: .5 } });
 
-  const [bad, good] = $$('.state', duo), [dotA, dotB] = $$('.link-line b', duo), hand = $('.hand', duo);
+  const [bad, good] = $$('.state', duo), [dotA, dotB] = $$('.link-line b', duo);
+  const [, turn] = $$('.link-line i', duo), copies = $$('.copies .puff', duo), safe = $('.copies', duo);
   const travel = dot => dot.parentElement.clientWidth - dot.offsetWidth;
-  const pop = tiles => gsap.fromTo(tiles, { scale: .7 }, { scale: 1, duration: .5, stagger: .06, ease: 'back.out(2.5)', overwrite: true });
   const show = { autoAlpha: 1, y: 0, duration: .4, ease: 'power2.out' };
+  const BLUE = '#3f97ea', RED = '#e0101b', GOLD = '#ffc94d';
   gsap.set([bad, good], { autoAlpha: 0, y: 10 });
 
-  /* locked tiles follow the playhead, so scrolling back undoes them */
-  const span = [[pcA, .3, 9], [pcB, .3, 3.6], [cloud, 1.7, 9]];
+  /* damaged files follow the playhead, so scrolling back undoes them */
+  const span = [[pcA, 1.2, 9], [pcB, 1.2, 4.1], [cloud, 2.1, 9]];
   const state = [false, false, false];
-  const paint = t => span.forEach(([tiles, from, till], i) => {
+  const paint = t => span.forEach(([tile, from, till], i) => {
     const on = t >= from && t < till;
     if (on === state[i]) return;
     state[i] = on;
-    mark(tiles, on);
-    pop(tiles);
+    mark(tile, on);
+    gsap.fromTo(tile, { scale: .7 }, { scale: 1, duration: .5, ease: 'back.out(2.5)', overwrite: true });
   });
 
-  gsap.timeline({
+  const tl = gsap.timeline({
     defaults: { ease: 'none' },
     onUpdate() { paint(this.time()); },
-    scrollTrigger: { trigger: duo, start: 'top 72%', end: 'center 42%', scrub: .6, invalidateOnRefresh: true },
-  })
-    .set(dotA, { autoAlpha: 1 }, 1)
-    .fromTo(dotA, { x: 0 }, { x: () => -travel(dotA), duration: .7 }, 1)
-    .set(dotA, { autoAlpha: 0 }, 1.7)
-    .to(bad, show, 1.8)
-    .to(hand, { rotation: -720, duration: 1.1 }, 1.9)
-    .set(dotB, { autoAlpha: 1 }, 2.9)
-    .fromTo(dotB, { x: 0 }, { x: () => travel(dotB), duration: .7 }, 2.9)
-    .set(dotB, { autoAlpha: 0 }, 3.6)
-    .to(good, show, 3.7)
-    .to({}, { duration: .3 }, 4.1);
+    scrollTrigger: { trigger: duo, start: 'top 78%', end: 'center 42%', scrub: .6, invalidateOnRefresh: true },
+  });
+  /* one trip along the line: 0 is the computer, 1 is the cloud */
+  const trip = (dot, color, a, b, at, duration = .7) => tl
+    .set(dot, { autoAlpha: 1, backgroundColor: color }, at)
+    .fromTo(dot, { x: () => -travel(dot) * a }, { x: () => -travel(dot) * b, duration, immediateRender: false }, at)
+    .set(dot, { autoAlpha: 0 }, at + duration);
+
+  /* a normal day: the file goes up, the backup stacks another copy */
+  trip(dotA, BLUE, 0, 1, .2);
+  trip(dotB, GOLD, 0, 1, .2);
+  tl.from([copies[1], copies[0]], { xPercent: 0, yPercent: 0, x: 0, y: 0, duration: .4, stagger: .12, ease: 'back.out(2)' }, .8);
+  /* damage: sync lets it through, the backup throws it back */
+  trip(dotA, RED, 0, 1, 1.4);
+  trip(dotB, RED, 0, 1, 1.4, .6);
+  trip(dotB, RED, 1, .25, 2, .4);
+  tl.to(safe, { x: -7, duration: .1, repeat: 1, yoyo: true }, 2)
+    .to(bad, show, 2.2)
+    /* time turns back and the file comes home */
+    .to('.rewind svg', { rotation: -360, duration: 1, ease: 'power2.inOut' }, 2.5)
+    .to(turn, { rotation: 180, duration: .4, ease: 'power2.inOut' }, 3);
+  trip(dotB, GOLD, 1, 0, 3.4);
+  tl.to(good, show, 4.2).to({}, { duration: .3 }, 4.6);
 }
