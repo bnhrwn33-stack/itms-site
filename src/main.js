@@ -75,6 +75,11 @@ new IntersectionObserver((es, o) => {
   if (es[0].isIntersecting) { items.forEach(i => { new Image().src = i.dataset.img; }); o.disconnect(); }
 }, { rootMargin: '900px' }).observe(quad.parentElement);
 
+/* the contact background is far down the page: fetch it only when the reader gets close */
+new IntersectionObserver(([e], o) => {
+  if (e.isIntersecting) { e.target.classList.add('bg'); o.disconnect(); }
+}, { rootMargin: '1200px' }).observe($('#contact'));
+
 /* cloud backup: sync against backup, shown side by side */
 backupDemo($, $$, anim);
 
@@ -117,12 +122,6 @@ if (anim) {
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add(t => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
-
-  const h1 = $('h1'), title = h1.textContent;
-  h1.setAttribute('aria-label', title);
-  h1.innerHTML = title.split(' ').map(w => `<span class="w" aria-hidden="true"><span>${w}</span></span>`).join(' ');
-  gsap.from('h1 .w>span', { yPercent: 110, duration: 1, stagger: .09, ease: 'expo.out' });
-  gsap.from('.h-fade', { autoAlpha: 0, y: 24, duration: .9, stagger: .12, delay: .45, ease: 'expo.out' });
 
   journey($, $$);
   stack($, $$);
