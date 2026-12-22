@@ -1,0 +1,7 @@
+# כתובות של האתר הישן (וורדפרס)
+/landing-page /#magen 301
+/landing-page/ /#magen 301
+/page/* / 301
+/feed / 301
+/comments/feed / 301
+/wp-sitemap.xml /sitemap.xml 301
